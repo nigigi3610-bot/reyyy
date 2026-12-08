@@ -37,12 +37,24 @@
             <span><i class="status-dot"></i> LIVE PREVIEW</span>
             <span class="file-label">heart.exe</span>
           </div>
-          <div class="art-stage">
+          <div class="art-stage heart-stage">
             <canvas
               id="artCanvas"
-              role="img"
-              aria-label="A glowing pink heart filled with animated code and original love notes"
+              aria-hidden="true"
             ></canvas>
+            <video
+              id="heartAnimation"
+              class="heart-animation"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="auto"
+              poster="heart-animation-poster.png"
+              aria-label="Your ASCII heart animation, looping with a heartbeat, code rain and multilingual messages"
+            >
+              <source src="heart-animation.mp4" type="video/mp4" />
+            </video>
             <div class="art-title">
               <p>I LOVE YOU</p>
               <span>WRITTEN IN CODE · MADE FOR REYYYY</span>
@@ -58,34 +70,31 @@
           </div>
         </div>
 
-        <aside class="code-panel" aria-label="Heart animation code">
+        <aside class="code-panel" aria-label="Heart animation source excerpt">
           <div class="code-heading">
             <span class="file-icon">&lt;/&gt;</span>
-            <span>heart.js</span>
+            <span>heart_ascii.py</span>
             <span class="code-live">● LIVE</span>
           </div>
-          <pre class="code-listing"><code><span class="line"><i>01</i><b>const</b> messages = [</span>
-<span class="line"><i>02</i>  <em>"you make life shine"</em>,</span>
-<span class="line"><i>03</i>  <em>"je t'adore"</em>, <em>"te quiero"</em></span>
-<span class="line"><i>04</i>];</span>
-<span class="line gap"><i>05</i></span>
-<span class="line"><i>06</i><b>function</b> <strong>pulse</strong>(time) {</span>
-<span class="line"><i>07</i>  <b>const</b> heart = codeShape(time);</span>
-<span class="line"><i>08</i>  paintGlyphs(heart);</span>
-<span class="line"><i>09</i>  glow(messages);</span>
-<span class="line"><i>10</i>}</span>
-<span class="line gap"><i>11</i></span>
-<span class="line"><i>12</i><strong>while</strong> (true) {</span>
-<span class="line"><i>13</i>  pulse(performance.now());</span>
-<span class="line"><i>14</i>}</span></code></pre>
-          <p class="code-note"><span>></span> heart.exe is live</p>
+          <pre class="code-listing"><code><span class="line"><i>01</i>FPS, DUR = 60, 23.8</span>
+<span class="line gap"><i>02</i></span>
+<span class="line"><i>03</i><b>def</b> beat_pulse(t):</span>
+<span class="line"><i>04</i>  T = 60 / 72</span>
+<span class="line"><i>05</i>  ph = (t % T) / T</span>
+<span class="line"><i>06</i>  return math.exp(-8 * ph) + 0.5 * math.exp(-8 * ((ph - 0.27) % 1.0))</span>
+<span class="line gap"><i>07</i></span>
+<span class="line"><i>08</i><b>def</b> render(t):</span>
+<span class="line"><i>09</i>  pv, bph = beat_pulse(t)</span>
+<span class="line"><i>10</i>  pulse = pv * amp</span>
+<span class="line"><i>11</i>  gain = 1 + 0.20 * pulse</span></code></pre>
+          <p class="code-note"><span>></span> 60 FPS · looping heartbeat</p>
         </aside>
       </section>
 
       <footer class="page-footer">
         <p class="page-count">PAGE <span>01</span> <i>/</i> 02</p>
-        <a class="next-link" href="flower.html">
-          <span>Next: the flower</span>
+        <a class="next-link" href="tulip.html">
+          <span>Next: the tulip</span>
           <span class="arrow" aria-hidden="true">→</span>
         </a>
         <p class="footer-note">MADE FOR YOU, REYYYY <span>♥</span></p>

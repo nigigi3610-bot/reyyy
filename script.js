@@ -1,7 +1,9 @@
 const canvas = document.getElementById("artCanvas");
 const context = canvas.getContext("2d", { alpha: false });
 const motionButton = document.getElementById("motionButton");
+const heartAnimation = document.getElementById("heartAnimation");
 const isFlower = document.body.dataset.scene === "flower";
+const usesHeartVideo = !isFlower && Boolean(heartAnimation);
 const glyphs = "01<>/{}*+";
 const cache = document.createElement("canvas");
 const cacheContext = cache.getContext("2d");
@@ -785,6 +787,7 @@ function drawArtwork(time) {
 
 function draw(timestamp) {
   animationFrame = 0;
+  if (usesHeartVideo) return;
   const time = Math.max(0, (timestamp - animationStart) / 1000);
   drawBackground(time);
   drawArtwork(time);
@@ -800,6 +803,11 @@ function resizeCanvas() {
   canvas.height = Math.round(height * pixelRatio);
   cacheContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
   context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+  if (usesHeartVideo) {
+    if (animationFrame) cancelAnimationFrame(animationFrame);
+    animationFrame = 0;
+    return;
+  }
   rebuildScene();
   if (animationFrame) cancelAnimationFrame(animationFrame);
   animationFrame = 0;
@@ -809,10 +817,29 @@ function resizeCanvas() {
 
 motionButton.setAttribute("aria-pressed", String(motionEnabled));
 motionButton.textContent = motionEnabled ? "Pause animation" : "Play animation";
+
+function playHeartAnimation() {
+  const playback = heartAnimation.play();
+  if (playback) {
+    playback.catch((error) => {
+      motionEnabled = false;
+      motionButton.setAttribute("aria-pressed", "false");
+      motionButton.textContent = "Play animation";
+      console.error("Could not start the heart animation video.", error);
+    });
+  }
+}
+
 motionButton.addEventListener("click", () => {
   motionEnabled = !motionEnabled;
   motionButton.setAttribute("aria-pressed", String(motionEnabled));
   motionButton.textContent = motionEnabled ? "Pause animation" : "Play animation";
+
+  if (heartAnimation) {
+    if (motionEnabled) playHeartAnimation();
+    else heartAnimation.pause();
+    return;
+  }
 
   if (motionEnabled) {
     animationStart = performance.now();
@@ -826,13 +853,16 @@ motionButton.addEventListener("click", () => {
 });
 
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden && animationFrame) {
-    cancelAnimationFrame(animationFrame);
+  if (document.hidden) {
+    if (animationFrame) cancelAnimationFrame(animationFrame);
     animationFrame = 0;
-  } else if (!document.hidden && motionEnabled && !animationFrame) {
-    animationFrame = requestAnimationFrame(draw);
+    if (heartAnimation) heartAnimation.pause();
+  } else if (motionEnabled) {
+    if (heartAnimation) playHeartAnimation();
+    else if (!animationFrame) animationFrame = requestAnimationFrame(draw);
   }
 });
 
 window.addEventListener("resize", resizeCanvas);
 resizeCanvas();
+if (heartAnimation && motionEnabled && !document.hidden) playHeartAnimation();
