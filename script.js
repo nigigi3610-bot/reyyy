@@ -68,9 +68,9 @@ function drawHeartArtwork() {
     centerX + radius,
     centerY + radius
   );
-  heartFill.addColorStop(0, "rgba(255, 154, 218, 0.8)");
-  heartFill.addColorStop(0.38, "rgba(255, 57, 162, 0.68)");
-  heartFill.addColorStop(1, "rgba(139, 20, 109, 0.72)");
+  heartFill.addColorStop(0, "rgba(255, 154, 218, 0.28)");
+  heartFill.addColorStop(0.38, "rgba(255, 57, 162, 0.22)");
+  heartFill.addColorStop(1, "rgba(139, 20, 109, 0.34)");
   cacheContext.fillStyle = heartFill;
   cacheContext.shadowColor = "#ff2f98";
   cacheContext.shadowBlur = 30;
@@ -622,7 +622,7 @@ function rebuildScene() {
     y: -Math.random() * height,
     speed: 15 + Math.random() * 29,
     glyph: glyphs[Math.floor(Math.random() * glyphs.length)],
-    alpha: 0.08 + Math.random() * 0.16,
+    alpha: isFlower ? 0.08 + Math.random() * 0.16 : 0.13 + Math.random() * 0.19,
   }));
   motes = Array.from({ length: Math.max(22, Math.round(width / 24)) }, () => ({
     x: Math.random() * width,
@@ -641,7 +641,7 @@ function drawBackground(time) {
   rain.forEach((drop) => {
     const y = ((drop.y + time * drop.speed) % (height + 20) + height + 20) % (height + 20);
     context.globalAlpha = drop.alpha;
-    context.fillStyle = isFlower ? "#7effa9" : "#7fffc1";
+    context.fillStyle = isFlower ? "#7effa9" : "#ff5b9c";
     context.fillText(drop.glyph, drop.x, y);
   });
   context.globalAlpha = 1;
@@ -702,6 +702,45 @@ function drawHeartSparkles(time, centerX, centerY, radius) {
   context.shadowBlur = 0;
 }
 
+function drawHeartMessages(time, centerX, centerY, radius) {
+  const messages = [
+    { text: "YOU MAKE THE SMALL THINGS SHINE", y: -0.34 },
+    { text: "JE T'ADORE  ·  TE QUIERO", y: -0.15 },
+    { text: "YOU ARE MY FAVORITE", y: 0.06, featured: true },
+    { text: "SO GLAD OUR PATHS CROSSED", y: 0.27 },
+    { text: "SEMPRE CON TE  ·  ALWAYS", y: 0.46 },
+  ];
+
+  context.save();
+  context.textAlign = "center";
+  context.textBaseline = "middle";
+  messages.forEach((message, index) => {
+    let halfWidth = 0;
+    for (let x = 0; x <= 1.1; x += 0.01) {
+      if (!heartContains(x, message.y)) break;
+      halfWidth = x;
+    }
+
+    const maxWidth = halfWidth * radius * 1.72;
+    if (maxWidth < 16) return;
+    const baseSize = message.featured ? radius * 0.12 : radius * 0.073;
+    context.font = `${message.featured ? "700" : "600"} ${baseSize}px Consolas, monospace`;
+    const measured = context.measureText(message.text);
+    const fontSize = Math.min(baseSize, baseSize * (maxWidth / measured.width) * 0.94);
+    const shimmer = 0.68 + Math.sin(time * 1.6 + index * 1.25) * 0.18;
+    context.globalAlpha = shimmer;
+    context.font = `${message.featured ? "700" : "600"} ${fontSize}px Consolas, monospace`;
+    context.fillStyle = message.featured ? "#fff3fa" : index % 2 ? "#ffc2df" : "#ff94c6";
+    context.shadowColor = "#ff4f9d";
+    context.shadowBlur = message.featured ? 12 : 7;
+    const drift = Math.sin(time * 0.7 + index * 1.6) * 1.4;
+    context.fillText(message.text, centerX, centerY + message.y * radius + drift);
+  });
+  context.globalAlpha = 1;
+  context.shadowBlur = 0;
+  context.restore();
+}
+
 function drawFlower(time) {
   context.drawImage(cache, 0, 0, width, height);
   const flower = flowerLayers[0];
@@ -740,6 +779,7 @@ function drawArtwork(time) {
   context.scale(scale, scale);
   context.drawImage(cache, -centerX, -centerY, width, height);
   context.restore();
+  drawHeartMessages(time, centerX, centerY, radius * scale);
   drawHeartSparkles(time, centerX, centerY, radius * scale);
 }
 

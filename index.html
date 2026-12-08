@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#030506" />
     <meta
       name="description"
-      content="A little piece of code, made just for Reyyyy."
+      content="A glowing heart written in code, with little love notes for Reyyyy."
     />
     <title>For Reyyyy — Heart.exe</title>
     <link rel="stylesheet" href="styles.css" />
@@ -26,12 +26,12 @@
         <p class="eyebrow"><span>01</span> / A LITTLE DIGITAL MAGIC</p>
         <h1>For <span>Reyyyy</span></h1>
         <p class="intro-copy">
-          I wrote a little something just to remind you...
-          <span>you make my heart do this.</span>
+          A little love note, written in code.
+          <span>Every glowing line points back to you.</span>
         </p>
       </section>
 
-      <section class="workspace" aria-label="Animated heart made of glowing code">
+      <section class="workspace" aria-label="Animated code heart with glowing love notes">
         <div class="visual-panel">
           <div class="panel-topline">
             <span><i class="status-dot"></i> LIVE PREVIEW</span>
@@ -41,13 +41,13 @@
             <canvas
               id="artCanvas"
               role="img"
-              aria-label="A glowing pink heart formed from animated code"
+              aria-label="A glowing pink heart filled with animated code and original love notes"
             ></canvas>
             <div class="art-title">
               <p>I LOVE YOU</p>
-              <span>01001001 00100000  LOVE  00100000  YOU</span>
+              <span>WRITTEN IN CODE · MADE FOR REYYYY</span>
             </div>
-            <p class="stage-signature">// ALWAYS MY FAVORITE PERSON</p>
+            <p class="stage-signature">// YOU ARE MY FAVORITE PERSON</p>
           </div>
           <div class="panel-bottomline">
             <span>rendering feelings...</span>
@@ -64,21 +64,21 @@
             <span>heart.js</span>
             <span class="code-live">● LIVE</span>
           </div>
-          <pre class="code-listing"><code><span class="line"><i>01</i><b>const</b> myHeart = {</span>
-<span class="line"><i>02</i>  owner: <em>"Reyyyy"</em>,</span>
-<span class="line"><i>03</i>  beatsFor: <em>"you"</em>,</span>
-<span class="line"><i>04</i>  status: <em>"forever"</em></span>
-<span class="line"><i>05</i>};</span>
-<span class="line gap"><i>06</i></span>
-<span class="line"><i>07</i><b>function</b> <strong>sendLove</strong>() {</span>
-<span class="line"><i>08</i>  <b>return</b> <em>"I love you"</em>;</span>
-<span class="line"><i>09</i>}</span>
-<span class="line gap"><i>10</i></span>
-<span class="line"><i>11</i><strong>while</strong> (myHeart) {</span>
-<span class="line"><i>12</i>  myHeart.beat();</span>
-<span class="line"><i>13</i>  sendLove();</span>
+          <pre class="code-listing"><code><span class="line"><i>01</i><b>const</b> messages = [</span>
+<span class="line"><i>02</i>  <em>"you make life shine"</em>,</span>
+<span class="line"><i>03</i>  <em>"je t'adore"</em>, <em>"te quiero"</em></span>
+<span class="line"><i>04</i>];</span>
+<span class="line gap"><i>05</i></span>
+<span class="line"><i>06</i><b>function</b> <strong>pulse</strong>(time) {</span>
+<span class="line"><i>07</i>  <b>const</b> heart = codeShape(time);</span>
+<span class="line"><i>08</i>  paintGlyphs(heart);</span>
+<span class="line"><i>09</i>  glow(messages);</span>
+<span class="line"><i>10</i>}</span>
+<span class="line gap"><i>11</i></span>
+<span class="line"><i>12</i><strong>while</strong> (true) {</span>
+<span class="line"><i>13</i>  pulse(performance.now());</span>
 <span class="line"><i>14</i>}</span></code></pre>
-          <p class="code-note"><span>></span> compiled with love</p>
+          <p class="code-note"><span>></span> heart.exe is live</p>
         </aside>
       </section>
 
