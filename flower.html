@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#030506" />
+    <meta
+      name="description"
+      content="A single softly animated pink lily, made just for Reyyyy."
+    />
+    <title>For Reyyyy — Bloom.exe</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body data-scene="flower">
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">&lt;3</span>
+          <span>for reyyyy</span>
+        </a>
+        <p class="top-status"><span class="status-dot"></span> ALL SYSTEMS FEELING GOOD</p>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow"><span>02</span> / A LITTLE DIGITAL MAGIC</p>
+        <h1>You make my world <span>bloom.</span></h1>
+        <p class="intro-copy">
+          One pink lily, made just for you.
+          <span>Soft petals, fine veins and golden pollen.</span>
+        </p>
+      </section>
+
+      <section class="workspace" aria-label="A softly animated pink lily">
+        <div class="visual-panel">
+          <div class="panel-topline">
+            <span><i class="status-dot"></i> LIVE PREVIEW</span>
+            <span class="file-label">bloom.exe</span>
+          </div>
+          <div class="art-stage">
+            <canvas
+              id="artCanvas"
+              role="img"
+              aria-label="One large pink lily with natural-looking petals, golden stamens, a green stem and leaves"
+            ></canvas>
+            <div class="art-title flower-title">
+              <p>ONE FLOWER FOR YOU</p>
+              <span>SOFTLY OPENING...</span>
+            </div>
+            <p class="stage-signature">// ONE LILY, JUST FOR YOU</p>
+          </div>
+          <div class="panel-bottomline">
+            <span>watch it bloom...</span>
+            <button class="motion-button" id="motionButton" type="button" aria-pressed="true">
+              Pause animation
+            </button>
+            <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+        </div>
+
+        <aside class="code-panel" aria-label="Flower animation code">
+          <div class="code-heading">
+            <span class="file-icon">&lt;/&gt;</span>
+            <span>flower.js</span>
+            <span class="code-live">● LIVE</span>
+          </div>
+          <pre class="code-listing"><code><span class="line"><i>01</i><b>const</b> lily = {</span>
+<span class="line"><i>02</i>  madeFor: <em>"Reyyyy"</em>,</span>
+<span class="line"><i>03</i>  petals: <em>"soft pink"</em>,</span>
+<span class="line"><i>04</i>  pollen: <em>"golden"</em></span>
+<span class="line"><i>05</i>};</span>
+<span class="line gap"><i>06</i></span>
+<span class="line"><i>07</i><strong>while</strong> (true) {</span>
+<span class="line"><i>08</i>  lily.sway();</span>
+<span class="line"><i>09</i>  lily.glow("love");</span>
+<span class="line"><i>10</i>}</span></code></pre>
+          <p class="code-note"><span>></span> grown with love</p>
+        </aside>
+      </section>
+
+      <footer class="page-footer">
+        <p class="page-count">PAGE <span>02</span> <i>/</i> 02</p>
+        <a class="next-link previous-link" href="index.html">
+          <span class="arrow" aria-hidden="true">←</span>
+          <span>Back to the heart</span>
+        </a>
+        <p class="footer-note">MADE FOR YOU, REYYYY <span>♥</span></p>
+      </footer>
+    </main>
+  </body>
+</html>
