@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#030506" />
+    <meta name="description" content="A little collection of birthday and love surprises made for Reyyyy." />
+    <title>Little Surprises for Reyyyy</title>
+    <link rel="stylesheet" href="styles.css?v=20261208" />
+    <style>
+      .surprise-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .surprise-card {
+        display: flex;
+        min-height: 168px;
+        flex-direction: column;
+        align-items: flex-start;
+        border: 1px solid rgba(179, 255, 215, 0.13);
+        padding: 18px;
+        background:
+          radial-gradient(ellipse at 10% 0, rgba(255, 91, 167, 0.08), transparent 60%),
+          rgba(8, 12, 14, 0.88);
+        color: inherit;
+        text-decoration: none;
+        transition: border-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+      }
+
+      .surprise-card:hover,
+      .surprise-card:focus-visible {
+        outline: none;
+        border-color: rgba(255, 145, 191, 0.56);
+        box-shadow: 0 0 24px rgba(255, 91, 167, 0.1);
+        transform: translateY(-2px);
+      }
+
+      .surprise-number {
+        color: #81ffb2;
+        font-size: 9px;
+        letter-spacing: 0.13em;
+      }
+
+      .surprise-card h2 {
+        margin: 15px 0 8px;
+        color: #ffe4bb;
+        font-size: 13px;
+        font-weight: 400;
+        letter-spacing: 0.09em;
+      }
+
+      .surprise-card p {
+        margin: 0;
+        color: #9caaa1;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 13px;
+        line-height: 1.65;
+      }
+
+      .surprise-card .card-arrow {
+        margin-top: auto;
+        padding-top: 15px;
+        color: #ff91bf;
+        font-size: 9px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .collection-note {
+        margin: 18px 0 0;
+        color: #74857d;
+        font-size: 8px;
+        line-height: 1.8;
+        text-align: center;
+      }
+
+      @media (max-width: 760px) {
+        .surprise-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      }
+
+      @media (max-width: 480px) {
+        .surprise-grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+        .surprise-card { min-height: 135px; padding: 15px; }
+        .surprise-card h2 { margin-top: 10px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">&lt;3</span>
+          <span>for my beautiful reyyyy</span>
+        </a>
+        <p class="top-status"><span class="status-dot"></span> A LITTLE UNIVERSE FOR YOU</p>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow"><span>00</span> / PICK A LITTLE SURPRISE</p>
+        <h1>Made with <span>you</span> in mind</h1>
+        <p class="intro-copy">
+          A heart, a flower, a little birthday magic.
+          <span>Take your time and open whichever one you like.</span>
+        </p>
+      </section>
+
+      <section class="surprise-grid" aria-label="All the little surprises">
+        <a class="surprise-card" href="index.html">
+          <span class="surprise-number">01 / THE FIRST NOTE</span>
+          <h2>HEART.EXE</h2>
+          <p>A glowing heart, written in code, with butterflies fluttering around it.</p>
+          <span class="card-arrow">Open the heart →</span>
+        </a>
+        <a class="surprise-card" href="tulip.html">
+          <span class="surprise-number">02 / SOMETHING IN BLOOM</span>
+          <h2>TULIP GARDEN</h2>
+          <p>A softly moving tulip garden, with little butterflies flying past.</p>
+          <span class="card-arrow">Visit the tulips →</span>
+        </a>
+        <a class="surprise-card" href="birthday-preview.html">
+          <span class="surprise-number">03 / YOUR BIRTHDAY</span>
+          <h2>A DAY JUST FOR YOU</h2>
+          <p>A glowing cake, an ASCII cake slice, a tiny gift game, a digital ring and a letter.</p>
+          <span class="card-arrow">Open your birthday gift →</span>
+        </a>
+        <a class="surprise-card" href="rose.html">
+          <span class="surprise-number">04 / A LITTLE FLOWER</span>
+          <h2>ROSE IN BLOOM</h2>
+          <p>A rose slowly opening, with butterflies making a little orbit around it.</p>
+          <span class="card-arrow">Watch the rose bloom →</span>
+        </a>
+        <a class="surprise-card" href="black-hole.html">
+          <span class="surprise-number">05 / FAR AWAY, STILL CLOSE</span>
+          <h2>BLACK HOLE</h2>
+          <p>A glowing accretion disk, a dark event horizon and light curving around the centre.</p>
+          <span class="card-arrow">Enter the universe →</span>
+        </a>
+        <a class="surprise-card" href="skipped-a-beat.html">
+          <span class="surprise-number">06 / A LITTLE HEARTBEAT</span>
+          <h2>SKIPPED A BEAT</h2>
+          <p>For the way my heart gives a little jump whenever you cross my mind.</p>
+          <span class="card-arrow">Feel the heartbeat →</span>
+        </a>
+        <a class="surprise-card" href="good-luck.html">
+          <span class="surprise-number">07 / MY LUCKY CHARM</span>
+          <h2>GOOD LUCK</h2>
+          <p>A four-leaf clover for the person who makes my days feel brighter.</p>
+          <span class="card-arrow">Find your clover →</span>
+        </a>
+        <a class="surprise-card" href="cat-knight.html">
+          <span class="surprise-number">08 / A LITTLE COMPLIMENT</span>
+          <h2>CAT KNIGHT</h2>
+          <p>A tiny knight with a very big heart. This is you: brave, kind and lovely.</p>
+          <span class="card-arrow">Meet your tiny knight →</span>
+        </a>
+        <a class="surprise-card" href="swan.html">
+          <span class="surprise-number">09 / TWO PATHS MEET</span>
+          <h2>SWANS</h2>
+          <p>Two swans meet on a quiet lake and make a little heart together.</p>
+          <span class="card-arrow">See the two swans →</span>
+        </a>
+        <a class="surprise-card" href="diamond-ring.html">
+          <span class="surprise-number">10 / A LITTLE TOKEN</span>
+          <h2>DIAMOND RING</h2>
+          <p>A little sparkling ring, because you deserve all the beautiful things.</p>
+          <span class="card-arrow">See your little ring →</span>
+        </a>
+        <a class="surprise-card" href="money-rain.html">
+          <span class="surprise-number">11 / A LITTLE MAGIC</span>
+          <h2>MONEY RAIN</h2>
+          <p>I made a little magic, and now it's raining money just for you.</p>
+          <span class="card-arrow">Make it rain →</span>
+        </a>
+      </section>
+
+      <p class="collection-note">
+        The new scenes are personal browser adaptations of concepts from
+        <a href="https://github.com/JIN2-ASCII/-JIN2-ASCII" target="_blank" rel="noreferrer">JIN2's ASCII collection</a>.
+        They re-create the ideas for the browser rather than running the original Python/Pygame code.
+      </p>
+
+      <footer class="page-footer">
+        <p class="page-count">LITTLE SURPRISES <span>11</span></p>
+        <a class="next-link" href="index.html">
+          <span>Back to your heart</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <p class="footer-note">MADE FOR YOU, REYYYY <span>♥</span></p>
+      </footer>
+    </main>
+  </body>
+</html>

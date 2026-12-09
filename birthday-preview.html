@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#100b16" />
+    <meta
+      name="description"
+      content="A birthday surprise preview made with love for Reyyyy."
+    />
+    <title>Happy Birthday, Reyyyy — Preview</title>
+    <link rel="stylesheet" href="styles.css?v=20261208" />
+    <script src="scene-art.js?v=jin2-adapt-7" defer></script>
+    <style>
+      .birthday-stage {
+        isolation: isolate;
+        background:
+          radial-gradient(ellipse at 50% 76%, rgba(255, 91, 167, 0.18), transparent 38%),
+          radial-gradient(ellipse at 50% 44%, rgba(255, 205, 125, 0.08), transparent 56%),
+          #050405;
+      }
+
+      .birthday-stage::before {
+        position: absolute;
+        z-index: -1;
+        background-image:
+          radial-gradient(circle, rgba(255, 237, 191, 0.9) 1px, transparent 1.8px),
+          radial-gradient(circle, rgba(255, 91, 167, 0.7) 1px, transparent 1.8px);
+        background-position: 0 0, 24px 31px;
+        background-size: 57px 61px, 83px 79px;
+        content: "";
+        inset: 0;
+        opacity: 0.32;
+        animation: birthday-stars 5s ease-in-out infinite alternate;
+      }
+
+      .birthday-heading {
+        position: absolute;
+        z-index: 2;
+        top: 28px;
+        right: 12px;
+        left: 12px;
+        margin: 0;
+        color: #ffe4bb;
+        font-size: clamp(13px, 2.4vw, 19px);
+        letter-spacing: 0.18em;
+        text-align: center;
+        text-shadow: 0 0 14px rgba(255, 199, 123, 0.55);
+      }
+
+      .birthday-balloon {
+        position: absolute;
+        z-index: 0;
+        top: 34%;
+        width: 52px;
+        height: 68px;
+        border: 1px solid rgba(255, 222, 237, 0.46);
+        border-radius: 48% 52% 48% 52%;
+        box-shadow: inset -9px -8px 18px rgba(20, 0, 12, 0.28), 0 0 24px currentColor;
+        animation: balloon-drift 4.8s ease-in-out infinite;
+      }
+
+      .birthday-balloon::before {
+        position: absolute;
+        right: 0;
+        bottom: -7px;
+        left: 0;
+        width: 0;
+        height: 0;
+        margin: auto;
+        border-top: 9px solid currentColor;
+        border-right: 5px solid transparent;
+        border-left: 5px solid transparent;
+        content: "";
+      }
+
+      .birthday-balloon::after {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        width: 1px;
+        height: 112px;
+        background: linear-gradient(currentColor, transparent);
+        content: "";
+        opacity: 0.6;
+      }
+
+      .balloon-left {
+        left: 13%;
+        background: radial-gradient(circle at 33% 25%, #ffb1d1, #e73580 64%, #781344);
+        color: #ff69a9;
+        animation-delay: -1.6s;
+      }
+
+      .balloon-right {
+        top: 27%;
+        right: 13%;
+        background: radial-gradient(circle at 33% 25%, #fff0c1, #f2b94c 64%, #785022);
+        color: #f4c267;
+        animation-delay: -3.1s;
+      }
+
+      .birthday-cake {
+        position: absolute;
+        z-index: 1;
+        bottom: 47px;
+        left: 50%;
+        width: 300px;
+        height: 226px;
+        transform: translateX(-50%);
+        filter: drop-shadow(0 10px 24px rgba(255, 79, 156, 0.2));
+      }
+
+      .cake-tier {
+        position: absolute;
+        left: 50%;
+        overflow: visible;
+        border: 1px solid rgba(255, 229, 208, 0.34);
+        background:
+          radial-gradient(ellipse at 50% 10%, rgba(255, 242, 210, 0.5), transparent 62%),
+          linear-gradient(110deg, #7d315a, #d85d91 44%, #9a3e68);
+        box-shadow: inset 0 -12px 20px rgba(49, 8, 29, 0.3), 0 0 18px rgba(255, 91, 167, 0.14);
+        transform: translateX(-50%);
+      }
+
+      .cake-tier::before {
+        position: absolute;
+        top: -13px;
+        right: -1px;
+        left: -1px;
+        height: 25px;
+        border: 1px solid rgba(255, 245, 220, 0.68);
+        border-radius: 50%;
+        background: linear-gradient(90deg, #ffe2c8, #fff4d8 50%, #edbad4);
+        content: "";
+      }
+
+      .cake-top {
+        z-index: 2;
+        bottom: 102px;
+        width: 128px;
+        height: 68px;
+        border-radius: 12px 12px 8px 8px;
+      }
+
+      .cake-bottom {
+        z-index: 1;
+        bottom: 19px;
+        width: 222px;
+        height: 88px;
+        border-radius: 13px 13px 10px 10px;
+      }
+
+      .cake-berries {
+        position: absolute;
+        z-index: 3;
+        top: -5px;
+        left: 50%;
+        width: 54px;
+        height: 19px;
+        border-radius: 50%;
+        background:
+          radial-gradient(circle at 20% 60%, #ff77a5 0 4px, transparent 4.5px),
+          radial-gradient(circle at 43% 38%, #ffb2c7 0 5px, transparent 5.5px),
+          radial-gradient(circle at 63% 62%, #ef548b 0 5px, transparent 5.5px),
+          radial-gradient(circle at 82% 35%, #ffd0d8 0 4px, transparent 4.5px);
+        transform: translateX(-50%);
+      }
+
+      .cake-drip {
+        position: absolute;
+        z-index: 2;
+        top: 2px;
+        width: 12px;
+        height: 20px;
+        border-radius: 0 0 8px 8px;
+        background: #ffe5ce;
+      }
+
+      .cake-drip:nth-child(2) { left: 27%; height: 15px; }
+      .cake-drip:nth-child(3) { left: 58%; height: 22px; }
+      .cake-drip:nth-child(4) { left: 80%; height: 13px; }
+
+      .candle-row {
+        position: absolute;
+        z-index: 4;
+        bottom: 164px;
+        left: 50%;
+        display: flex;
+        gap: 20px;
+        transform: translateX(-50%);
+      }
+
+      .candle {
+        position: relative;
+        width: 9px;
+        height: 40px;
+        border-radius: 3px 3px 1px 1px;
+        background: repeating-linear-gradient(135deg, #fff1d2 0 5px, #ff73aa 5px 9px);
+        box-shadow: 0 0 8px rgba(255, 195, 141, 0.3);
+      }
+
+      .candle:nth-child(2) { height: 48px; }
+
+      .flame {
+        position: absolute;
+        top: -17px;
+        left: 50%;
+        width: 12px;
+        height: 18px;
+        border-radius: 55% 45% 50% 50%;
+        background: radial-gradient(ellipse at 50% 68%, #fff7b2 0 23%, #ffbd55 45%, #ff6a8e 74%, transparent 76%);
+        filter: drop-shadow(0 0 8px rgba(255, 192, 91, 0.9));
+        transform: translateX(-50%);
+        animation: candle-flicker 750ms ease-in-out infinite alternate;
+      }
+
+      .cake-plate {
+        position: absolute;
+        z-index: 0;
+        bottom: 5px;
+        left: 50%;
+        width: 276px;
+        height: 31px;
+        border: 1px solid rgba(255, 222, 192, 0.48);
+        border-radius: 50%;
+        background: linear-gradient(#f7c6d7, #9f5879 70%);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4), 0 0 22px rgba(255, 169, 205, 0.2);
+        transform: translateX(-50%);
+      }
+
+      .birthday-action {
+        position: absolute;
+        z-index: 5;
+        bottom: 18px;
+        left: 50%;
+        border: 1px solid rgba(255, 214, 162, 0.58);
+        border-radius: 2px;
+        padding: 9px 16px;
+        background: rgba(15, 8, 12, 0.86);
+        color: #ffe5ba;
+        cursor: pointer;
+        font: inherit;
+        font-size: 9px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        transform: translateX(-50%);
+        transition: background 180ms ease, box-shadow 180ms ease;
+      }
+
+      .birthday-action:hover,
+      .birthday-action:focus-visible {
+        outline: none;
+        background: rgba(86, 34, 60, 0.94);
+        box-shadow: 0 0 20px rgba(255, 142, 187, 0.3);
+      }
+
+      .birthday-message {
+        position: absolute;
+        z-index: 4;
+        top: 73px;
+        right: 12px;
+        left: 12px;
+        margin: 0;
+        color: #ffc0d8;
+        font-size: 10px;
+        letter-spacing: 0.08em;
+        text-align: center;
+        opacity: 0;
+        text-shadow: 0 0 12px rgba(255, 91, 167, 0.7);
+        transform: translateY(8px);
+        transition: opacity 400ms ease, transform 400ms ease;
+      }
+
+      .birthday-stage.is-celebrating .birthday-message {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .birthday-stage.is-celebrating .flame {
+        opacity: 0;
+        transform: translate(-50%, -13px) scale(0.35);
+        transition: opacity 300ms ease, transform 300ms ease;
+      }
+
+      .birthday-stage.is-celebrating .birthday-cake {
+        animation: cake-cheer 650ms ease-out;
+      }
+
+      .birthday-confetti {
+        position: absolute;
+        z-index: 3;
+        top: 45%;
+        left: 50%;
+        width: 7px;
+        height: 12px;
+        border-radius: 1px;
+        background: hsl(var(--confetti-hue) 92% 70%);
+        box-shadow: 0 0 9px hsl(var(--confetti-hue) 92% 70%);
+        opacity: 0;
+        pointer-events: none;
+        animation: confetti-flight 1.8s cubic-bezier(0.12, 0.68, 0.3, 1) forwards;
+        animation-delay: var(--confetti-delay);
+      }
+
+      .code-listing .birthday-code-pink { color: #ff93bd; }
+      .code-listing .birthday-code-gold { color: #ffd58a; }
+
+      .birthday-source-link {
+        color: #a6c4ae;
+        text-decoration-color: rgba(166, 196, 174, 0.4);
+        text-underline-offset: 3px;
+      }
+
+      .birthday-footer .page-count { color: #a88d99; }
+      .birthday-footer a { border-color: rgba(255, 214, 162, 0.3); color: #ffd9a1; }
+
+      .love-letter {
+        margin-top: 16px;
+        border: 1px solid rgba(255, 214, 162, 0.2);
+        padding: 18px;
+        background:
+          radial-gradient(ellipse at 50% 0, rgba(255, 91, 167, 0.06), transparent 58%),
+          rgba(5, 9, 10, 0.9);
+      }
+
+      .birthday-game {
+        margin-top: 18px;
+        border: 1px solid rgba(255, 214, 162, 0.2);
+        padding: clamp(18px, 4vw, 28px);
+        background:
+          radial-gradient(ellipse at 50% 0, rgba(255, 91, 167, 0.08), transparent 58%),
+          rgba(5, 9, 10, 0.9);
+        text-align: center;
+      }
+
+      .birthday-cake-art {
+        margin-top: 16px;
+        border: 1px solid rgba(255, 214, 162, 0.2);
+        padding: clamp(16px, 3vw, 22px);
+        background: rgba(5, 9, 10, 0.9);
+        text-align: center;
+      }
+
+      .birthday-cake-art-copy {
+        margin: 8px 0 14px;
+        color: #9c8b87;
+        font-size: 10px;
+        line-height: 1.7;
+      }
+
+      .birthday-ascii-cake {
+        position: relative;
+        height: 300px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 214, 162, 0.15);
+        background:
+          radial-gradient(ellipse at 50% 62%, rgba(255, 91, 167, 0.08), transparent 60%),
+          #060506;
+      }
+
+      .birthday-ascii-cake .scene-art-canvas {
+        position: absolute;
+        z-index: 0;
+        width: 100%;
+        height: 100%;
+        inset: 0;
+      }
+
+      .gift-game-heading {
+        margin: 0;
+        color: #ffe4bb;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+      }
+
+      .gift-game-copy {
+        margin: 8px 0 18px;
+        color: #9c8b87;
+        font-size: 10px;
+        line-height: 1.7;
+      }
+
+      .gift-game-panel {
+        max-width: 470px;
+        margin: 0 auto;
+        border: 1px solid rgba(255, 214, 162, 0.2);
+        padding: 12px;
+        background: rgba(11, 9, 11, 0.82);
+      }
+
+      .gift-game-topline {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 12px;
+        color: #9c8b87;
+        font-size: 9px;
+        letter-spacing: 0.1em;
+        text-align: left;
+        text-transform: uppercase;
+      }
+
+      .gift-game-topline span {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+      }
+
+      .gift-game-topline .status-dot {
+        width: 6px;
+        height: 6px;
+        background: #f4c267;
+        box-shadow: 0 0 9px rgba(244, 194, 103, 0.7);
+      }
+
+      .gift-shuffle,
+      .gift-skip {
+        border: 1px solid rgba(255, 214, 162, 0.28);
+        padding: 7px 9px;
+        background: transparent;
+        color: #ffd9a1;
+        cursor: pointer;
+        font: inherit;
+        font-size: 9px;
+        text-decoration: none;
+        transition: background 180ms ease, border-color 180ms ease;
+      }
+
+      .gift-shuffle:hover,
+      .gift-shuffle:focus-visible,
+      .gift-skip:hover,
+      .gift-skip:focus-visible {
+        outline: none;
+        border-color: rgba(255, 214, 162, 0.65);
+        background: rgba(255, 214, 162, 0.08);
+      }
+
+      .gift-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .gift-card {
+        display: grid;
+        min-height: 76px;
+        place-items: center;
+        border: 1px solid rgba(255, 214, 162, 0.22);
+        background:
+          radial-gradient(circle at 50% 35%, rgba(255, 91, 167, 0.15), transparent 70%),
+          #100b10;
+        color: #ffd9a1;
+        cursor: pointer;
+        font: inherit;
+        font-size: 25px;
+        transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+      }
+
+      .gift-card:hover:not(:disabled),
+      .gift-card:focus-visible {
+        outline: none;
+        border-color: rgba(255, 214, 162, 0.72);
+        transform: translateY(-2px);
+      }
+
+      .gift-card.is-revealed,
+      .gift-card.is-matched {
+        border-color: rgba(255, 145, 191, 0.62);
+        background:
+          radial-gradient(circle at 50% 35%, rgba(255, 91, 167, 0.22), transparent 72%),
+          #1a0d16;
+      }
+
+      .gift-card.is-matched {
+        color: #ffe4bb;
+        box-shadow: inset 0 0 16px rgba(255, 91, 167, 0.12), 0 0 12px rgba(255, 91, 167, 0.1);
+        cursor: default;
+      }
+
+      .gift-card:disabled { opacity: 1; }
+
+      .birthday-game.is-complete .gift-game-panel {
+        border-color: rgba(255, 145, 191, 0.62);
+        box-shadow: 0 0 24px rgba(255, 91, 167, 0.1);
+      }
+
+      .gift-feedback {
+        min-height: 34px;
+        margin: 12px 0 8px;
+        color: #ffc0d8;
+        font-size: 10px;
+        line-height: 1.7;
+      }
+
+      .gift-game-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+      }
+
+      .gift-skip {
+        display: inline-block;
+        color: #b6a7a4;
+      }
+
+      .birthday-game.is-complete .gift-skip {
+        color: #ffd9a1;
+        text-decoration-color: rgba(255, 217, 161, 0.5);
+      }
+
+      .digital-ring-gift {
+        margin-top: 16px;
+        border: 1px solid rgba(255, 214, 162, 0.2);
+        padding: clamp(18px, 4vw, 28px);
+        background:
+          radial-gradient(ellipse at 50% 0, rgba(255, 210, 139, 0.08), transparent 58%),
+          rgba(5, 9, 10, 0.9);
+        text-align: center;
+      }
+
+      .digital-ring-copy {
+        max-width: 470px;
+        margin: 10px auto 16px;
+        color: #b6a7a4;
+        font-family: Georgia, "Times New Roman", serif;
+        font-size: 14px;
+        line-height: 1.8;
+      }
+
+      .digital-ring-button {
+        border: 1px solid rgba(255, 214, 162, 0.42);
+        padding: 10px 15px;
+        background: rgba(15, 8, 12, 0.86);
+        color: #ffe5ba;
+        cursor: pointer;
+        font: inherit;
+        font-size: 9px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        transition: background 180ms ease, box-shadow 180ms ease;
+      }
+
+      .digital-ring-button:hover,
+      .digital-ring-button:focus-visible {
+        outline: none;
+        background: rgba(86, 62, 34, 0.5);
+        box-shadow: 0 0 18px rgba(255, 214, 162, 0.14);
+      }
+
+      .digital-ring-display {
+        max-width: 440px;
+        margin: 18px auto 0;
+        overflow: hidden;
+        border: 1px solid rgba(255, 214, 162, 0.2);
+        background:
+          radial-gradient(ellipse at 50% 55%, rgba(255, 205, 125, 0.08), transparent 58%),
+          #060506;
+      }
+
+      .digital-ring-display[hidden] { display: none; }
+
+      .digital-ring-video {
+        display: block;
+        width: 100%;
+        height: 390px;
+        background: #060506;
+        object-fit: contain;
+      }
+
+      .digital-ring-caption {
+        margin: 0;
+        border-top: 1px solid rgba(255, 214, 162, 0.12);
+        padding: 11px 12px;
+        color: #d3b88f;
+        font-size: 9px;
+        letter-spacing: 0.08em;
+        line-height: 1.7;
+      }
+
+      .digital-ring-credit {
+        margin: 11px 0 0;
+        color: #74857d;
+        font-size: 8px;
+      }
+
+      .letter-envelope.is-unwrapped {
+        border-color: rgba(255, 145, 191, 0.62);
+        box-shadow: 0 0 24px rgba(255, 91, 167, 0.12);
+      }
+
+      .letter-heading {
+        margin: 0 0 5px;
+        color: #ffe4bb;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+        text-align: center;
+      }
+
+      .letter-subheading {
+        margin: 0 0 16px;
+        color: #9c8b87;
+        font-size: 9px;
+        text-align: center;
+      }
+
+      .letter-envelope {
+        max-width: 640px;
+        margin: 0 auto;
+        border: 1px solid rgba(255, 214, 162, 0.27);
+        background:
+          linear-gradient(145deg, rgba(255, 91, 167, 0.08), transparent 52%),
+          #0b090b;
+      }
+
+      .letter-seal {
+        display: block;
+        width: 100%;
+        border: 0;
+        padding: 15px 12px;
+        background: transparent;
+        color: #ffc0d8;
+        cursor: pointer;
+        font: inherit;
+        font-size: 10px;
+        letter-spacing: 0.12em;
+        text-align: center;
+        text-transform: uppercase;
+      }
+
+      .letter-seal span {
+        display: inline-block;
+        margin-left: 7px;
+        color: #ffd28b;
+        transition: transform 450ms ease;
+      }
+
+      .letter-seal:hover,
+      .letter-seal:focus-visible {
+        outline: none;
+        color: #fff0d9;
+        text-shadow: 0 0 12px rgba(255, 142, 187, 0.55);
+      }
+
+      .letter-envelope.is-open .letter-seal span {
+        transform: rotate(45deg);
+      }
+
+      .letter-card {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(12px);
+        transition:
+          max-height 800ms cubic-bezier(0.2, 0.75, 0.25, 1),
+          opacity 450ms ease,
+          transform 550ms ease;
+      }
+
+      .letter-envelope.is-open .letter-card {
+        max-height: 1200px;
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .poem-line {
+        display: block;
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity 450ms ease, transform 450ms ease;
+      }
+
+      .poem-line.is-visible,
+      .letter-signoff.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .letter-signoff {
+        opacity: 0;
+        transform: translateY(8px);
+        transition: opacity 450ms ease, transform 450ms ease;
+      }
+
+      .letter-paper {
+        margin: 0 12px 12px;
+        border: 1px solid rgba(255, 208, 178, 0.45);
+        padding: clamp(18px, 4vw, 30px);
+        background:
+          radial-gradient(ellipse at 90% 8%, rgba(255, 201, 211, 0.4), transparent 35%),
+          linear-gradient(145deg, #fff2df, #f8dfd9);
+        color: #49313a;
+        box-shadow: 0 8px 26px rgba(0, 0, 0, 0.27);
+        font-family: Georgia, "Times New Roman", serif;
+      }
+
+      .letter-greeting {
+        margin: 0 0 14px;
+        color: #a4386a;
+        font-size: 18px;
+        font-style: italic;
+      }
+
+      .letter-verse {
+        margin: 0 0 14px;
+        font-size: 14px;
+        line-height: 1.8;
+      }
+
+      .letter-signoff {
+        margin: 18px 0 0;
+        color: #9b3b64;
+        font-size: 14px;
+        font-style: italic;
+      }
+
+      @keyframes birthday-stars {
+        from { opacity: 0.17; }
+        to { opacity: 0.48; }
+      }
+
+      @keyframes balloon-drift {
+        0%, 100% { transform: translateY(0) rotate(-4deg); }
+        50% { transform: translateY(-18px) rotate(4deg); }
+      }
+
+      @keyframes candle-flicker {
+        from { filter: drop-shadow(0 0 6px rgba(255, 192, 91, 0.7)); transform: translateX(-50%) scale(0.92) rotate(-3deg); }
+        to { filter: drop-shadow(0 0 12px rgba(255, 192, 91, 1)); transform: translateX(-50%) scale(1.08) rotate(3deg); }
+      }
+
+      @keyframes cake-cheer {
+        0%, 100% { translate: 0 0; }
+        35% { translate: 0 -10px; }
+        70% { translate: 0 2px; }
+      }
+
+      @keyframes confetti-flight {
+        0% { opacity: 0; transform: translate(-50%, 0) rotate(0) scale(0.7); }
+        12% { opacity: 1; }
+        100% {
+          opacity: 0;
+          transform: translate(calc(-50% + var(--confetti-x)), var(--confetti-y)) rotate(var(--confetti-spin)) scale(0.45);
+        }
+      }
+
+      @media (max-width: 480px) {
+        .birthday-heading { top: 23px; }
+        .birthday-balloon { width: 38px; height: 52px; }
+        .balloon-left { left: 8%; }
+        .balloon-right { right: 8%; }
+        .birthday-cake { bottom: 50px; transform: translateX(-50%) scale(0.82); transform-origin: bottom center; }
+        .birthday-message { top: 68px; font-size: 9px; }
+        .birthday-action { bottom: 17px; }
+        .gift-game-topline { font-size: 8px; }
+        .gift-game-panel { padding: 9px; }
+        .gift-grid { gap: 6px; }
+        .gift-card { min-height: 66px; font-size: 22px; }
+        .digital-ring-video { height: 300px; }
+        .love-letter { padding: 14px 10px; }
+        .letter-verse { font-size: 13px; }
+      }
+
+    </style>
+    <link rel="stylesheet" href="birthday.css" />
+  </head>
+  <body>
+    <main class="site-shell">
+      <header class="topbar">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" aria-hidden="true">&lt;3</span>
+          <span>for my beautiful reyyyy</span>
+        </a>
+        <p class="top-status"><span class="status-dot"></span> A SURPRISE IS READY</p>
+      </header>
+
+      <section class="intro">
+        <p class="eyebrow"><span>03</span> / A LITTLE BIRTHDAY MAGIC</p>
+        <h1>Happy birthday, <span>Reyyyy</span></h1>
+        <p class="intro-copy">
+          Today is your day, Reyyyy. I made this little corner of the internet to celebrate you.
+          <span>You make ordinary days brighter just by being yourself.</span>
+        </p>
+      </section>
+
+      <section class="workspace" aria-label="Interactive birthday surprise preview">
+        <div class="visual-panel">
+          <div class="panel-topline">
+            <span><i class="status-dot"></i> LIVE PREVIEW</span>
+            <span class="file-label">birthday.exe</span>
+          </div>
+          <div class="art-stage birthday-stage" id="birthdayStage">
+            <h2 class="birthday-heading">
+              A LITTLE PYTHON-MADE CELEBRATION
+            </h2>
+            <video
+              class="birthday-python-animation"
+              id="birthdayAnimation"
+              autoplay
+              loop
+              muted
+              playsinline
+              preload="metadata"
+              aria-label="A glowing birthday cake, made with Python, with candles and falling confetti"
+            >
+              <source src="birthday-python.mp4" type="video/mp4" />
+            </video>
+            <p class="birthday-message" id="birthdayMessage" aria-live="polite" aria-atomic="true"></p>
+            <div id="birthdayConfetti" aria-hidden="true"></div>
+            <button class="birthday-action" id="birthdayButton" type="button">
+              Make a wish
+            </button>
+          </div>
+          <div class="panel-bottomline">
+            <span>your birthday moment...</span>
+            <span class="equalizer" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+          </div>
+        </div>
+
+        <aside class="code-panel" aria-label="Birthday surprise code preview">
+          <div class="code-heading">
+            <span class="file-icon">&lt;/&gt;</span>
+            <span>birthday.py</span>
+            <span class="code-live">● READY</span>
+          </div>
+          <pre class="code-listing"><code><span class="line"><i>01</i><b>def</b> render_frame(seconds):</span>
+<span class="line"><i>02</i>  frame = background(seconds)</span>
+<span class="line"><i>03</i>  draw_confetti(frame, seconds)</span>
+<span class="line"><i>04</i>  draw_cake(frame, seconds)</span>
+<span class="line"><i>05</i>  centered_text(frame, <em>"HAPPY BIRTHDAY"</em>, 82, 1.0, BIRTHDAY_TEXT)</span>
+<span class="line"><i>06</i>  return frame</span></code></pre>
+          <p class="code-note">
+            <span>&gt;</span> made with Python · rendered as a browser-ready video
+          </p>
+        </aside>
+      </section>
+
+      <section class="birthday-cake-art" id="birthday-cake-art" aria-labelledby="birthdayCakeHeading">
+        <h2 class="gift-game-heading" id="birthdayCakeHeading">A LITTLE SLICE OF CELEBRATION</h2>
+        <p class="birthday-cake-art-copy">A birthday cake drawn in glowing ASCII, just for your day.</p>
+        <div class="birthday-ascii-cake">
+          <canvas
+            class="scene-art-canvas"
+            id="birthdayCakeCanvas"
+            data-scene="cake"
+            role="img"
+            aria-label="An animated ASCII birthday cake with a flickering candle and drifting confetti"
+          ></canvas>
+        </div>
+        <p class="birthday-cake-art-copy">
+          A browser adaptation of the cake scene in
+          <a class="birthday-source-link" href="https://github.com/JIN2-ASCII/-JIN2-ASCII/tree/main/BIRTHDAY-CAKE" target="_blank" rel="noreferrer">JIN2's ASCII collection</a>.
+        </p>
+      </section>
+
+      <section class="birthday-game" id="birthdayGame" aria-labelledby="giftGameHeading">
+        <h2 class="gift-game-heading" id="giftGameHeading">A LITTLE BIRTHDAY GAME</h2>
+        <p class="gift-game-copy">
+          Match the birthday surprises to unwrap a little extra magic.
+          No rush—and you can skip straight to your letter whenever you like.
+        </p>
+        <div class="gift-game-panel">
+          <div class="gift-game-topline">
+            <span><i class="status-dot"></i> FIND THE FOUR PAIRS</span>
+            <button class="gift-shuffle" id="giftShuffleButton" type="button">Shuffle</button>
+          </div>
+          <div class="gift-grid" id="giftGrid" role="group" aria-label="Match the pairs of birthday symbols">
+            <button class="gift-card" type="button" aria-label="Hidden birthday surprise" aria-pressed="false"><span aria-hidden="true">?</span></button>
+            <button class="gift-card" type="button" aria-label="Hidden birthday surprise" aria-pressed="false"><span aria-hidden="true">?</span></button>
+            <button class="gift-card" type="button" aria-label="Hidden birthday surprise" aria-pressed="false"><span aria-hidden="true">?</span></button>
+            <button class="gift-card" type="button" aria-label="Hidden birthday surprise" aria-pressed="false"><span aria-hidden="true">?</span></button>
+            <button class="gift-card" type="button" aria-label="Hidden birthday surprise" aria-pressed="false"><span aria-hidden="true">?</span></button>
+            <button class="gift-card" type="button" aria-label="Hidden birthday surprise" aria-pressed="false"><span aria-hidden="true">?</span></button>
+            <button class="gift-card" type="button" aria-label="Hidden birthday surprise" aria-pressed="false"><span aria-hidden="true">?</span></button>
+            <button class="gift-card" type="button" aria-label="Hidden birthday surprise" aria-pressed="false"><span aria-hidden="true">?</span></button>
+          </div>
+          <p class="gift-feedback" id="giftFeedback" aria-live="polite" aria-atomic="true">
+            Turn over two little gifts to find a matching pair.
+          </p>
+          <div class="gift-game-links">
+            <a class="gift-skip" id="giftLetterLink" href="#letterHeading">Skip the game and go to your letter</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="digital-ring-gift" aria-labelledby="digitalRingHeading">
+        <h2 class="gift-game-heading" id="digitalRingHeading">A TINY DIGITAL GIFT</h2>
+        <p class="digital-ring-copy">
+          I know you don't want a real ring right now, so I made you this little digital one instead.
+          No pressure—just a small birthday surprise, made for you.
+        </p>
+        <button
+          class="digital-ring-button"
+          id="digitalRingButton"
+          type="button"
+          aria-expanded="false"
+          aria-controls="digitalRingDisplay"
+        >
+          Reveal your little ring
+        </button>
+        <div class="digital-ring-display" id="digitalRingDisplay" hidden>
+          <video
+            class="digital-ring-video"
+            id="digitalRingVideo"
+            src="diamond-ring-python.mp4"
+            poster="diamond-ring-python.jpg"
+            preload="none"
+            loop
+            muted
+            playsinline
+            aria-label="A sparkling diamond ring rotating together with its gemstone, rendered from Python"
+          ></video>
+          <p class="digital-ring-caption">NOT A REAL RING · JUST A LITTLE BIRTHDAY GIFT</p>
+        </div>
+        <p class="digital-ring-credit">
+          Rendered from JIN2's Python/Pygame scene:
+          <a
+            class="birthday-source-link"
+            href="https://github.com/JIN2-ASCII/-JIN2-ASCII/tree/main/DIAMOND-RING"
+            target="_blank"
+            rel="noreferrer"
+          >JIN2's diamond-ring artwork</a>.
+        </p>
+      </section>
+
+      <section class="love-letter" aria-labelledby="letterHeading">
+        <h2 class="letter-heading" id="letterHeading">A LITTLE LETTER FOR YOU</h2>
+        <p class="letter-subheading">A few words to keep close, whenever you need them.</p>
+        <div class="letter-envelope" id="letterEnvelope">
+          <button
+            class="letter-seal"
+            id="letterButton"
+            type="button"
+            aria-expanded="false"
+            aria-controls="letterCard"
+          >
+            Open your letter <span aria-hidden="true">♥</span>
+          </button>
+          <article class="letter-card" id="letterCard" aria-hidden="true">
+            <div class="letter-paper">
+              <p class="letter-greeting">To my beautiful Reyyyy,</p>
+              <p class="letter-verse">
+                <span class="poem-line">If a thousand people cared for you,</span>
+                <span class="poem-line">I would be one of them.</span>
+                <span class="poem-line">If only one person cared for you,</span>
+                <span class="poem-line">that one would be me.</span>
+                <span class="poem-line">And if it ever felt like no one cared,</span>
+                <span class="poem-line">I would still be here to remind you:</span>
+                <span class="poem-line">you are loved, you are worthy,</span>
+                <span class="poem-line">and you deserve more than words can say.</span>
+              </p>
+              <p class="letter-verse">
+                <span class="poem-line">Your little beauty mark—a star upon your face,</span>
+                <span class="poem-line">your curls full of their own kind of grace.</span>
+                <span class="poem-line">I notice those lovely details, it is true,</span>
+                <span class="poem-line">but the kindest thing I know is you.</span>
+              </p>
+              <p class="letter-verse">
+                <span class="poem-line">You met my hard days with kindness and care,</span>
+                <span class="poem-line">and made me feel safe just by being there.</span>
+                <span class="poem-line">You listened, you cared, you made me feel seen;</span>
+                <span class="poem-line">I will remember the kindness you have shown me.</span>
+              </p>
+              <p class="letter-verse">
+                <span class="poem-line">You deserve all the good life can bring—</span>
+                <span class="poem-line">soft days, bright dreams, and joy in everything.</span>
+                <span class="poem-line">For your birthday, may happiness find its way</span>
+                <span class="poem-line">to you, and stay long after today.</span>
+              </p>
+              <p class="letter-signoff">With all my love, always.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="page-footer birthday-footer">
+        <p class="page-count">BIRTHDAY <span>PREVIEW</span></p>
+        <a class="next-link" href="index.html">
+          <span>Back to your heart</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="next-link" href="surprises.html">
+          <span>All surprises</span>
+          <span class="arrow" aria-hidden="true">→</span>
+        </a>
+        <p class="footer-note">MADE FOR YOU, REYYYY <span>♥</span></p>
+      </footer>
+    </main>
+
+    <script>
+      const birthdayStage = document.getElementById("birthdayStage");
+      const birthdayButton = document.getElementById("birthdayButton");
+      const birthdayMessage = document.getElementById("birthdayMessage");
+      const birthdayConfetti = document.getElementById("birthdayConfetti");
+      const letterEnvelope = document.getElementById("letterEnvelope");
+      const letterButton = document.getElementById("letterButton");
+      const letterCard = document.getElementById("letterCard");
+      const poemItems = [...letterCard.querySelectorAll(".poem-line, .letter-signoff")];
+      const giftGrid = document.getElementById("giftGrid");
+      const giftCards = [...giftGrid.querySelectorAll(".gift-card")];
+      const giftFeedback = document.getElementById("giftFeedback");
+      const giftShuffleButton = document.getElementById("giftShuffleButton");
+      const giftLetterLink = document.getElementById("giftLetterLink");
+      const birthdayGame = document.getElementById("birthdayGame");
+      const birthdayAnimation = document.getElementById("birthdayAnimation");
+      const digitalRingButton = document.getElementById("digitalRingButton");
+      const digitalRingDisplay = document.getElementById("digitalRingDisplay");
+      const digitalRingVideo = document.getElementById("digitalRingVideo");
+      const wishMessages = [
+        "Your wish is on its way, Reyyyy ✨",
+        "A little birthday magic is coming your way 🎂",
+        "Sending your wish with all my love 💗",
+        "May this wish bring you all the joy you deserve ✨",
+      ];
+      const birthdayGifts = {
+        cake: { icon: "🎂", message: "A sweet wish for all your birthday dreams." },
+        flower: { icon: "🌷", message: "A little flower for all the joy you bring." },
+        heart: { icon: "💖", message: "A heart full of care, just for you." },
+        sparkle: { icon: "✨", message: "A bright new year filled with lovely surprises." },
+      };
+      let wishMessageIndex = 0;
+      let poemRevealTimers = [];
+      let selectedGiftCards = [];
+      let matchedGiftPairs = 0;
+      let giftBoardLocked = false;
+      let mismatchTimer;
+      function startBirthdayAnimation() {
+        if (document.hidden) return;
+        if (birthdayAnimation.readyState < 3) {
+          birthdayAnimation.addEventListener("canplay", startBirthdayAnimation, { once: true });
+          return;
+        }
+        birthdayAnimation.play().then(
+          () => { birthdayAnimation.controls = false; },
+          () => { birthdayAnimation.controls = true; }
+        );
+      }
+
+      function setDigitalRingExpanded(isExpanded) {
+        digitalRingDisplay.hidden = !isExpanded;
+        digitalRingButton.setAttribute("aria-expanded", String(isExpanded));
+        digitalRingButton.textContent = isExpanded ? "Hide your little ring" : "Reveal your little ring";
+
+        if (!isExpanded || document.hidden) {
+          digitalRingVideo.pause();
+          return;
+        }
+
+        digitalRingVideo.play().catch((error) => {
+          if (error.name === "AbortError" && digitalRingVideo.paused) return;
+          console.error("Could not play the Python-rendered diamond ring.", error);
+        });
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (document.hidden) {
+          birthdayAnimation.pause();
+          digitalRingVideo.pause();
+          return;
+        }
+        startBirthdayAnimation();
+        if (!digitalRingDisplay.hidden) setDigitalRingExpanded(true);
+      });
+      startBirthdayAnimation();
+      digitalRingButton.addEventListener("click", () => {
+        const isExpanded = digitalRingButton.getAttribute("aria-expanded") !== "true";
+        setDigitalRingExpanded(isExpanded);
+      });
+
+      function resetPoemReveal() {
+        poemRevealTimers.forEach((timer) => window.clearTimeout(timer));
+        poemRevealTimers = [];
+        poemItems.forEach((item) => item.classList.remove("is-visible"));
+      }
+
+      function revealPoem() {
+        resetPoemReveal();
+        poemItems.forEach((item, index) => {
+          const timer = window.setTimeout(() => item.classList.add("is-visible"), index * 110);
+          poemRevealTimers.push(timer);
+        });
+      }
+
+      function releaseConfetti() {
+        birthdayStage.classList.remove("is-celebrating");
+        birthdayConfetti.replaceChildren();
+
+        for (let index = 0; index < 46; index += 1) {
+          const piece = document.createElement("span");
+          piece.className = "birthday-confetti";
+          piece.style.setProperty("--confetti-x", `${Math.round(Math.random() * 520 - 260)}px`);
+          piece.style.setProperty("--confetti-y", `${Math.round(Math.random() * 300 + 120)}px`);
+          piece.style.setProperty("--confetti-hue", `${Math.round(Math.random() * 70 + 320) % 360}`);
+          piece.style.setProperty("--confetti-spin", `${Math.round(Math.random() * 900 - 450)}deg`);
+          piece.style.setProperty("--confetti-delay", `${Math.random() * 160}ms`);
+          birthdayConfetti.append(piece);
+        }
+
+        requestAnimationFrame(() => birthdayStage.classList.add("is-celebrating"));
+      }
+
+      function shuffleGiftCards() {
+        const gifts = Object.keys(birthdayGifts);
+        const deck = [...gifts, ...gifts];
+
+        for (let index = deck.length - 1; index > 0; index -= 1) {
+          const randomIndex = Math.floor(Math.random() * (index + 1));
+          [deck[index], deck[randomIndex]] = [deck[randomIndex], deck[index]];
+        }
+
+        clearTimeout(mismatchTimer);
+        selectedGiftCards = [];
+        matchedGiftPairs = 0;
+        giftBoardLocked = false;
+        birthdayGame.classList.remove("is-complete");
+        letterEnvelope.classList.remove("is-unwrapped");
+        giftLetterLink.textContent = "Skip the game and go to your letter";
+        giftFeedback.textContent = "Turn over two little gifts to find a matching pair.";
+
+        giftCards.forEach((card, index) => {
+          card.dataset.gift = deck[index];
+          card.classList.remove("is-revealed", "is-matched");
+          card.disabled = false;
+          card.setAttribute("aria-label", "Hidden birthday surprise");
+          card.setAttribute("aria-pressed", "false");
+          card.querySelector("span").textContent = "?";
+        });
+      }
+
+      function revealGiftCard(card) {
+        const gift = birthdayGifts[card.dataset.gift];
+        card.classList.add("is-revealed");
+        card.setAttribute("aria-label", `${card.dataset.gift} birthday surprise`);
+        card.setAttribute("aria-pressed", "true");
+        card.querySelector("span").textContent = gift.icon;
+      }
+
+      giftCards.forEach((card) => {
+        card.addEventListener("click", () => {
+          if (giftBoardLocked || card.disabled || card.classList.contains("is-revealed")) return;
+
+          revealGiftCard(card);
+          selectedGiftCards.push(card);
+
+          if (selectedGiftCards.length < 2) {
+            giftFeedback.textContent = "Choose one more little gift.";
+            return;
+          }
+
+          const [firstCard, secondCard] = selectedGiftCards;
+          const giftKey = firstCard.dataset.gift;
+          if (giftKey === secondCard.dataset.gift) {
+            firstCard.classList.add("is-matched");
+            secondCard.classList.add("is-matched");
+            firstCard.disabled = true;
+            secondCard.disabled = true;
+            selectedGiftCards = [];
+            matchedGiftPairs += 1;
+            giftFeedback.textContent = birthdayGifts[giftKey].message;
+
+            if (matchedGiftPairs === Object.keys(birthdayGifts).length) {
+              birthdayGame.classList.add("is-complete");
+              letterEnvelope.classList.add("is-unwrapped");
+              giftLetterLink.textContent = "All surprises found — open your letter ↓";
+              giftFeedback.textContent = "You found every birthday surprise! Your letter is ready below.";
+              birthdayMessage.textContent = "All your birthday surprises are here, Reyyyy! ✨";
+              releaseConfetti();
+            }
+            return;
+          }
+
+          giftBoardLocked = true;
+          giftFeedback.textContent = "Not quite a pair—try two different surprises.";
+          mismatchTimer = window.setTimeout(() => {
+            selectedGiftCards.forEach((selectedCard) => {
+              selectedCard.classList.remove("is-revealed");
+              selectedCard.setAttribute("aria-label", "Hidden birthday surprise");
+              selectedCard.setAttribute("aria-pressed", "false");
+              selectedCard.querySelector("span").textContent = "?";
+            });
+            selectedGiftCards = [];
+            giftBoardLocked = false;
+            giftFeedback.textContent = "Turn over two little gifts to find a matching pair.";
+          }, 850);
+        });
+      });
+
+      giftShuffleButton.addEventListener("click", shuffleGiftCards);
+      shuffleGiftCards();
+
+      birthdayButton.addEventListener("click", () => {
+        birthdayMessage.textContent = wishMessages[wishMessageIndex];
+        wishMessageIndex = (wishMessageIndex + 1) % wishMessages.length;
+        releaseConfetti();
+        birthdayButton.textContent = "Make another wish";
+      });
+
+      letterButton.addEventListener("click", () => {
+        const isOpen = letterEnvelope.classList.toggle("is-open");
+        letterButton.setAttribute("aria-expanded", String(isOpen));
+        letterCard.setAttribute("aria-hidden", String(!isOpen));
+        letterButton.firstChild.textContent = isOpen ? "Fold your letter " : "Open your letter ";
+        if (isOpen) {
+          revealPoem();
+        } else {
+          resetPoemReveal();
+        }
+      });
+    </script>
+  </body>
+</html>

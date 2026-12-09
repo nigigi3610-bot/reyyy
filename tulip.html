@@ -3,22 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tulip Point-Lines</title>
+<title>A Tulip Garden for Reyyyy</title>
+<script src="butterfly-effects.js?v=jin2-adapt-3" defer></script>
 <style>
   html,body{margin:0;height:100%;background:#000;overflow:hidden}
   canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.butterfly-overlay{z-index:1;pointer-events:none}
   .tulip-nav{position:fixed;z-index:2;top:20px;right:24px;left:24px;display:flex;align-items:center;justify-content:space-between;gap:12px;color:#91c9a5;font:12px/1.4 Consolas,"Courier New",monospace;letter-spacing:.1em;text-transform:uppercase}
+  .tulip-nav-links{display:flex;align-items:center;gap:8px}
   .tulip-nav a{padding:10px 12px;border:1px solid rgba(145,201,165,.35);background:rgba(0,0,0,.72);color:#c4f6d2;text-decoration:none}
   .tulip-nav a:hover,.tulip-nav a:focus-visible{border-color:#c4f6d2;background:rgba(13,32,19,.9);outline:none}
   .tulip-hint{position:fixed;z-index:2;right:12px;bottom:14px;left:12px;margin:0;color:rgba(196,246,210,.7);font:11px/1.4 Consolas,"Courier New",monospace;letter-spacing:.08em;text-align:center;text-shadow:0 1px 5px #000;pointer-events:none}
-  @media(max-width:480px){.tulip-nav{top:12px;right:12px;left:12px;font-size:10px}.tulip-nav a{padding:8px}.tulip-hint{font-size:9px}}
+  @media(max-width:480px){.tulip-nav{top:12px;right:12px;left:12px;font-size:10px}.tulip-nav-links{gap:6px}.tulip-nav a{padding:8px 7px;font-size:9px;letter-spacing:.04em;white-space:nowrap}.tulip-nav>span{display:none}.tulip-hint{font-size:9px}}
 </style>
 </head>
 <body>
 <canvas id="gl" role="img" aria-label="A softly moving, particle-rendered bouquet of pink tulips"></canvas>
+<canvas class="butterfly-overlay" aria-hidden="true"></canvas>
 <nav class="tulip-nav" aria-label="Page navigation">
-  <a href="index.html">← Back to the heart</a>
-  <span>FOR REYYYY · PAGE 02 / 02</span>
+  <div class="tulip-nav-links">
+    <a href="index.html">← Back to the heart</a>
+    <a href="birthday-preview.html">Birthday surprise</a>
+    <a href="surprises.html">All surprises</a>
+  </div>
+  <span>FOR REYYYY · PAGE 02 / 09</span>
 </nav>
 <p class="tulip-hint">Move pointer to rotate · scroll to zoom · press SPACE to pause</p>
 <script>

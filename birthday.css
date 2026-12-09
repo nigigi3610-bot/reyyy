@@ -1,0 +1,432 @@
+body {
+  --background: #100b16;
+  --panel: #17111e;
+  --text: #fff5f4;
+  --muted: #c1b2c5;
+  --green: #c9b8ff;
+  --pink: #f5a9ca;
+  --cyan: #b7c8ff;
+  background:
+    radial-gradient(ellipse at 50% 4%, rgba(111, 81, 137, 0.2), transparent 42%),
+    #100b16;
+  color: var(--text);
+  font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+body::before {
+  display: none;
+}
+
+.site-shell {
+  width: min(1050px, calc(100% - 40px));
+  padding-top: 28px;
+}
+
+.brand,
+.top-status,
+.panel-topline,
+.panel-bottomline,
+.code-heading,
+.page-footer,
+.next-link {
+  letter-spacing: 0.06em;
+}
+
+.brand {
+  font-size: 12px;
+  text-transform: none;
+}
+
+.brand-mark {
+  width: 38px;
+  height: 38px;
+  border-color: rgba(245, 169, 202, 0.42);
+  border-radius: 50%;
+}
+
+.top-status {
+  color: #cbbfd1;
+}
+
+.intro {
+  max-width: 720px;
+  margin: 70px auto 34px;
+}
+
+.eyebrow {
+  color: #d6c6ff;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(42px, 7vw, 72px);
+  letter-spacing: -0.045em;
+  text-shadow: 0 8px 40px rgba(245, 169, 202, 0.18);
+}
+
+h1 span {
+  color: #f5b5d1;
+  text-shadow: 0 0 28px rgba(245, 169, 202, 0.3);
+}
+
+.intro-copy {
+  margin: 18px auto 0;
+  color: #d9cbd9;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  line-height: 1.8;
+}
+
+.intro-copy span {
+  display: block;
+  color: #bcaec2;
+}
+
+.workspace {
+  gap: 16px;
+  border: 1px solid rgba(241, 213, 235, 0.16);
+  border-radius: 22px;
+  padding: 14px;
+  background: rgba(24, 17, 30, 0.86);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.32), 0 0 70px rgba(194, 147, 226, 0.07);
+}
+
+.visual-panel,
+.code-panel {
+  overflow: hidden;
+  border: 1px solid rgba(241, 213, 235, 0.13);
+  border-radius: 15px;
+  background: #130e1a;
+}
+
+.visual-panel {
+  animation: none;
+}
+
+.panel-topline,
+.panel-bottomline {
+  min-height: 42px;
+  padding: 0 16px;
+  color: #c2b2c8;
+  font-size: 10px;
+}
+
+.panel-topline {
+  border-color: rgba(241, 213, 235, 0.1);
+}
+
+.file-label {
+  color: #bba8c4;
+}
+
+.birthday-stage {
+  height: clamp(400px, 55vw, 500px);
+  min-height: 400px;
+  background: #170e1d;
+}
+
+.birthday-stage::after {
+  border-color: rgba(255, 235, 245, 0.1);
+  inset: 12px;
+}
+
+.birthday-python-animation {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+}
+
+.birthday-heading {
+  top: 24px;
+  color: #f7efff;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(14px, 2.2vw, 19px);
+  letter-spacing: 0.12em;
+  text-shadow: 0 2px 24px rgba(183, 154, 255, 0.62);
+}
+
+.birthday-heading span {
+  color: #f4c1d9;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+}
+
+.birthday-message {
+  color: #f5c2da;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  letter-spacing: 0.03em;
+}
+
+.birthday-action,
+.gift-shuffle,
+.gift-skip,
+.digital-ring-button {
+  border-color: rgba(218, 193, 255, 0.5);
+  border-radius: 999px;
+  background: rgba(28, 19, 38, 0.9);
+  color: #f3e8ff;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  letter-spacing: 0.04em;
+  text-transform: none;
+}
+
+.birthday-action {
+  bottom: 22px;
+  padding: 11px 22px;
+  font-size: 12px;
+}
+
+.birthday-action:hover,
+.birthday-action:focus-visible,
+.digital-ring-button:hover,
+.digital-ring-button:focus-visible {
+  background: rgba(75, 50, 93, 0.92);
+  box-shadow: 0 0 24px rgba(210, 178, 255, 0.2);
+}
+
+.code-heading {
+  min-height: 48px;
+  color: #f3e8f4;
+}
+
+.code-live {
+  color: #d8c6ff;
+}
+
+.code-listing {
+  padding: 21px 13px 15px;
+  color: #e4d8e6;
+  font-size: 11px;
+  line-height: 2.2;
+  white-space: normal;
+}
+
+.line i {
+  color: #9584a0;
+}
+
+.line b {
+  color: #d4b8ff;
+}
+
+.line em,
+.code-listing .birthday-code-pink {
+  color: #f5b5d1;
+}
+
+.code-listing .birthday-code-gold {
+  color: #ffe0aa;
+}
+
+.code-note {
+  border-color: rgba(241, 213, 235, 0.1);
+  color: #b9a9c1;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-size: 10px;
+  line-height: 1.7;
+}
+
+.code-note span {
+  color: #d4b8ff;
+}
+
+.birthday-cake-art,
+.birthday-game,
+.digital-ring-gift,
+.love-letter {
+  border: 1px solid rgba(241, 213, 235, 0.16);
+  border-radius: 20px;
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(206, 163, 235, 0.08), transparent 62%),
+    rgba(24, 17, 30, 0.88);
+}
+
+.birthday-cake-art,
+.birthday-game,
+.love-letter {
+  padding: clamp(20px, 4vw, 34px);
+}
+
+.gift-game-heading,
+.letter-heading {
+  color: #f3dbe7;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+}
+
+.birthday-cake-art-copy,
+.gift-game-copy,
+.digital-ring-copy,
+.letter-subheading {
+  color: #c6b7c9;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.birthday-ascii-cake {
+  border: 1px solid rgba(241, 213, 235, 0.13);
+  border-radius: 14px;
+  background:
+    radial-gradient(ellipse at 50% 62%, rgba(183, 154, 255, 0.1), transparent 60%),
+    #130e1a;
+}
+
+.gift-game-panel,
+.digital-ring-display,
+.letter-envelope {
+  border-color: rgba(241, 213, 235, 0.18);
+  border-radius: 14px;
+}
+
+.gift-game-panel {
+  background: rgba(19, 14, 26, 0.8);
+}
+
+.gift-game-topline,
+.gift-feedback {
+  color: #d4bdcf;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-size: 12px;
+}
+
+.gift-game-topline .status-dot {
+  background: #d4b8ff;
+  box-shadow: 0 0 9px rgba(212, 184, 255, 0.7);
+}
+
+.gift-card {
+  border-color: rgba(241, 213, 235, 0.2);
+  border-radius: 12px;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(245, 169, 202, 0.13), transparent 70%),
+    #191220;
+}
+
+.gift-card.is-revealed,
+.gift-card.is-matched {
+  border-color: rgba(245, 181, 209, 0.62);
+  background: #25172a;
+}
+
+.digital-ring-gift {
+  margin-top: 18px;
+  padding: clamp(20px, 4vw, 34px);
+}
+
+.digital-ring-button {
+  padding: 12px 20px;
+  font-size: 12px;
+}
+
+.digital-ring-copy {
+  max-width: 560px;
+}
+
+.letter-envelope {
+  background:
+    linear-gradient(145deg, rgba(245, 169, 202, 0.08), transparent 52%),
+    #130e1a;
+}
+
+.letter-seal {
+  padding: 18px 14px;
+  color: #f5bfd7;
+  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: none;
+}
+
+.letter-greeting {
+  font-size: 21px;
+}
+
+.letter-verse,
+.letter-signoff {
+  font-size: 16px;
+  line-height: 1.9;
+}
+
+.birthday-footer {
+  color: #b9a9c1;
+}
+
+.birthday-footer .page-count {
+  color: #b9a9c1;
+}
+
+.birthday-footer a {
+  border-color: rgba(218, 193, 255, 0.38);
+  border-radius: 999px;
+  color: #f0d7e8;
+}
+
+.next-link:hover,
+.next-link:focus-visible {
+  border-color: #d4b8ff;
+  box-shadow: 0 0 18px rgba(212, 184, 255, 0.13);
+}
+
+.footer-note {
+  color: #b9a9c1;
+}
+
+@media (max-width: 800px) {
+  .site-shell {
+    width: min(680px, calc(100% - 28px));
+    padding-top: 19px;
+  }
+
+  .intro {
+    margin-top: 52px;
+  }
+}
+
+@media (max-width: 480px) {
+  .site-shell {
+    width: calc(100% - 20px);
+  }
+
+  .top-status {
+    font-size: 8px;
+  }
+
+  .birthday-stage {
+    height: min(76vw, 400px);
+    min-height: 330px;
+  }
+
+  .birthday-heading {
+    top: 20px;
+  }
+
+  .birthday-message {
+    top: 65px;
+    font-size: 11px;
+  }
+
+  .gift-game-heading,
+  .letter-heading {
+    font-size: 16px;
+  }
+
+  .birthday-cake-art-copy,
+  .gift-game-copy,
+  .digital-ring-copy,
+  .letter-subheading {
+    font-size: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .birthday-python-animation {
+    object-fit: cover;
+  }
+}
